@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR0 · Centre de commande — connexion</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  body { overflow: auto; }
+  .ecran { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(420px, .85fr); }
+  .heros { position: relative; overflow: hidden; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(900px 600px at 15% 10%, #173524 0%, transparent 60%), radial-gradient(700px 500px at 90% 100%, #0f2a3c 0%, transparent 60%), #070b09;
+    border-right: 1px solid var(--bord); }
+  .heros .logo .t1 { font-size: 18px; }
+  .heros h1 { font-size: 44px; line-height: 1.08; margin: 0 0 14px; letter-spacing: -.8px; max-width: 640px; }
+  .heros h1 em { font-style: normal; color: var(--marque); }
+  .heros p { color: var(--text-secondary); font-size: 15px; max-width: 560px; margin: 0; }
+  .heros ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; max-width: 620px; }
+  .heros li { display: flex; gap: 10px; color: var(--text-secondary); font-size: 13.5px; }
+  .heros li b { color: var(--text-primary); display: block; font-size: 13.5px; }
+  .heros li svg { width: 20px; height: 20px; flex: none; color: var(--marque); margin-top: 1px; }
+  .dessin { position: absolute; right: -40px; top: 50%; transform: translateY(-58%); width: 560px; opacity: .9; pointer-events: none; }
+  .pied { color: var(--text-faible); font-size: 12px; }
+  .formulaire { display: grid; place-items: center; padding: 40px; background: #0a0f0c; }
+  .boite { width: 100%; max-width: 380px; }
+  .boite h2 { margin: 0 0 6px; font-size: 24px; }
+  .boite .sous { color: var(--text-secondary); margin: 0 0 22px; }
+  .boite .btn { width: 100%; height: 42px; font-size: 14px; }
+  .note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--surface-1); border: 1px solid var(--bord); color: var(--text-secondary); font-size: 12.5px; display: flex; gap: 10px; }
+  .note svg { width: 18px; height: 18px; flex: none; color: var(--marque); }
+  .force { height: 4px; border-radius: 3px; background: var(--surface-3); overflow: hidden; margin-top: 6px; }
+  .force i { display: block; height: 100%; width: 0; transition: width .2s, background .2s; }
+  .heros > :not(.dessin) { position: relative; z-index: 1; }
+  /* portables : colonne du formulaire fixe, texte resserré pour laisser le dessin du portique à droite sans chevauchement */
+  @media (max-width: 1500px) {
+    .ecran { grid-template-columns: minmax(0, 1fr) 460px; }
+    .heros { padding: 40px 44px; }
+    .heros h1 { font-size: 36px; max-width: 420px; }
+    .heros p, .heros ul { max-width: 430px; }
+    .heros ul { grid-template-columns: 1fr; gap: 10px; }
+    .dessin { width: 420px; right: -30px; }
+  }
+  @media (max-width: 1000px) { .ecran { grid-template-columns: 1fr; } .heros { display: none; } }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <section class="heros">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#163222" stroke="#2f6b45"/>
+        <path d="M10 33h28M13 33V19h22v14M17 19v-4h14v4" fill="none" stroke="#7fd49a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="15" cy="35" r="3.6" fill="#0b0f0d" stroke="#7fd49a" stroke-width="2"/><circle cx="33" cy="35" r="3.6" fill="#0b0f0d" stroke="#7fd49a" stroke-width="2"/>
+        <path d="M24 19v6" stroke="#338ced" stroke-width="2.2" stroke-linecap="round"/><path d="M21.5 28.5 24 25l2.5 3.5" fill="none" stroke="#338ced" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div><div class="t1"><b>PR0</b> · Centre de commande</div><div class="t2">Prototype 0 · Rév. C · rover agricole 3 × 3</div></div>
+    </div>
+    <div>
+      <h1>Chaque rosette malade,<br><em>traitée au millimètre.</em></h1>
+      <p>Supervision et commande du rover PR0 : jumeau numérique issu de la CAO SolidWorks, détection de la cercosporiose
+        par caméra, pulvérisation localisée par portique CoreXY, bilan comparé à la vérité terrain.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg><div><b>Jumeau numérique 3D</b>Le rover réel, articulations en direct</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Mission pilotée</b>Lancer, pause, retour station, reprise</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg><div><b>Traitement localisé</b>3 mL par rosette, erreur de jet mesurée</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Accès sécurisé</b>Rôles, audit, arrêt d'urgence pour tous</div></li>
+      </ul>
+    </div>
+    <div class="pied">Serveur local · http://127.0.0.1 · aucune donnée ne quitte ce poste</div>
+    <svg class="dessin" viewBox="0 0 560 420" aria-hidden="true">
+      <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fd49a" stop-opacity=".9"/><stop offset="1" stop-color="#7fd49a" stop-opacity=".15"/></linearGradient></defs>
+      <g fill="none" stroke="url(#g1)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M120 120 300 70 470 120 290 175Z"/><path d="M120 120v170M300 70v150M470 120v170M290 175v170"/>
+        <path d="M150 140 330 88M180 152 360 100" stroke-opacity=".5"/><path d="M250 112 410 157" stroke="#338ced" stroke-opacity=".8"/>
+        <circle cx="120" cy="305" r="24"/><circle cx="290" cy="360" r="24"/><circle cx="470" cy="305" r="24"/><circle cx="300" cy="238" r="20" stroke-opacity=".5"/>
+        <path d="M330 136v40" stroke="#338ced"/><path d="m316 196 14-20 14 20" stroke="#338ced" stroke-opacity=".7"/>
+      </g>
+      <g fill="#7fd49a" fill-opacity=".14">
+        <ellipse cx="200" cy="330" rx="30" ry="10"/><ellipse cx="270" cy="300" rx="30" ry="10"/><ellipse cx="340" cy="270" rx="30" ry="10"/><ellipse cx="400" cy="330" rx="30" ry="10"/>
+      </g>
+      <ellipse cx="330" cy="212" rx="24" ry="8" fill="#338ced" fill-opacity=".35"/>
+    </svg>
+  </section>
+  <section class="formulaire">
+    <form class="boite" id="f" autocomplete="on">
+      <h2 id="titre">Connexion</h2>
+      <p class="sous" id="sous">Identifiez-vous pour accéder au centre de commande.</p>
+      <div class="champ"><label for="nom">Identifiant</label><input id="nom" name="username" autocomplete="username" required autofocus></div>
+      <div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" name="password" type="password" autocomplete="current-password" required>
+        <div class="force cache" id="force"><i></i></div></div>
+      <div class="champ cache" id="bloc-conf"><label for="conf">Confirmer le mot de passe</label><input id="conf" type="password" autocomplete="new-password"></div>
+      <div class="erreur" id="err" role="alert"></div>
+      <button class="btn primaire" id="go" type="submit">Se connecter</button>
+      <div class="note" id="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>
+        <span>Trois rôles : <b>administrateur</b>, <b>opérateur</b> (commande du robot), <b>observateur</b> (lecture seule). L'arrêt d'urgence reste accessible à tous.</span></div>
+    </form>
+  </section>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let premier = false;
+async function api(url, corps) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-PR0': '1' }, body: JSON.stringify(corps) });
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(d.erreur || `erreur ${r.status}`);
+  return d;
+}
+function force(m) {
+  let s = 0; if (m.length >= 10) s++; if (m.length >= 14) s++; if (/[a-z]/.test(m) && /[A-Z]/.test(m)) s++; if (/\d/.test(m)) s++; if (/[^A-Za-z0-9]/.test(m)) s++;
+  const i = $('force').firstElementChild; i.style.width = (s * 20) + '%'; i.style.background = s < 3 ? '#dc3c3d' : s < 4 ? '#d28e05' : '#0aac23';
+}
+(async () => {
+  const r = await fetch('/api/session'); const d = await r.json().catch(() => ({}));
+  if (d.connecte) { location.href = '/'; return; }
+  if (d.premier) {
+    premier = true;
+    $('titre').textContent = 'Premier lancement';
+    $('sous').textContent = 'Créez le compte administrateur du centre de commande. Il pourra ensuite créer les comptes opérateur et observateur.';
+    $('go').textContent = 'Créer le compte administrateur';
+    $('bloc-conf').classList.remove('cache'); $('force').classList.remove('cache');
+    $('mdp').autocomplete = 'new-password';
+    $('note').querySelector('span').innerHTML = 'Au moins 10 caractères, lettres et chiffres. Le mot de passe est haché (scrypt) et ne quitte jamais ce poste.';
+  }
+})();
+$('mdp').addEventListener('input', e => premier && force(e.target.value));
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault(); $('err').textContent = '';
+  const nom = $('nom').value.trim().toLowerCase(), mdp = $('mdp').value;
+  try {
+    if (premier) {
+      if (mdp !== $('conf').value) throw new Error('Les deux mots de passe diffèrent.');
+      await api('/api/premier_compte', { nom, mdp });
+    } else await api('/api/connexion', { nom, mdp });
+    location.href = '/';
+  } catch (e) { $('err').textContent = e.message; }
+});
+</script>
+</body>
+</html>

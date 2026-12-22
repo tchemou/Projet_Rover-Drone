@@ -6,10 +6,21 @@ Ce dépôt contient la **simulation complète** (ROS 2 Jazzy, Gazebo Harmonic).
 
 ![Détection dans Gazebo](docs/Capture_Gazebo_detection.png)
 
+> **Version actuelle : PR0 (Prototype 0, Rév. C), rover seul.** Le drone est abandonné : le rover repère, confirme et
+> traite. La simulation à jour est dans [`pr0_sim/`](pr0_sim/README.md) ; `agri_sim` et `vigie_detection` (décrits
+> ci-dessous) correspondent à la version précédente, rover + drone.
+>
+> ```bash
+> cd ~/turtlebot3_ws && colcon build --symlink-install --packages-select pr0_sim
+> bash src/pr0_sim/outils/lancer_pr0.sh T3    # T1 = cran bas ; console : http://127.0.0.1:8765
+> ```
+> Depuis Windows : `docs/Lancer_Simulation_PR0.bat`.
+
 ## Contenu
 
 | Dossier | Rôle |
 |---|---|
+| `pr0_sim/` | **Version actuelle** : simulation du rover PR0 construite depuis la CAO SolidWorks, mission, vision, centre de commande web |
 | `agri_sim/` | Monde Gazebo (parcelle P-07, 11 rangs de betteraves, décor), modèles du drone et du rover, interface Gazebo, lancement |
 | `vigie_detection/` | Nœuds ROS 2 : `drone`, `mission`, `detecteur`, `meteo`, `bilan`, `passerelle` ; console web (`console/`) |
 | `outils/` | Scripts de lancement et de test (voir plus bas) |

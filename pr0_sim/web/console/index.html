@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR0 · Centre de commande</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script type="importmap">{ "imports": { "three": "/static/lib/three/build/three.module.min.js", "three/addons/": "/static/lib/three/examples/jsm/" } }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-malade" viewBox="-6 -6 12 12"><path d="M0-5.2 5.2 0 0 5.2-5.2 0Z" fill="#dc3c3d" stroke="#101714" stroke-width="1.2"/></symbol>
+    <symbol id="i-debut" viewBox="-6 -6 12 12"><path d="M0-5 4.9 4.2H-4.9Z" fill="#d28e05" stroke="#101714" stroke-width="1.2"/></symbol>
+    <symbol id="i-saine" viewBox="-6 -6 12 12"><circle r="3.3" fill="#56625b"/></symbol>
+    <symbol id="i-inconnu" viewBox="-6 -6 12 12"><circle r="3" fill="none" stroke="#5f6e66" stroke-width="1.3"/></symbol>
+    <symbol id="i-nonvu" viewBox="-6 -6 12 12"><circle r="3" fill="none" stroke="#33403a" stroke-width="1.3"/></symbol>
+    <symbol id="i-traite" viewBox="-6 -6 12 12"><circle r="4.6" fill="none" stroke="#338ced" stroke-width="1.8"/></symbol>
+    <symbol id="g-mission" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></symbol>
+    <symbol id="g-rapports" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-2"/></symbol>
+    <symbol id="g-admin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 14.8c1.6.8 2.6 2.6 3 5.2"/></symbol>
+    <symbol id="g-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="g-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></symbol>
+    <symbol id="g-maison" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 11 12 3.5 21 11v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="g-goutte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5Z"/></symbol>
+    <symbol id="g-manette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/></symbol>
+    <symbol id="g-info" viewBox="0 0 24 24" fill="none" stroke="#93a39a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+    <symbol id="g-alerte" viewBox="0 0 24 24" fill="none" stroke="#fbb315" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17.2v.1"/></symbol>
+    <symbol id="g-succes" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></symbol>
+    <symbol id="g-traitement" viewBox="0 0 24 24" fill="#338ced"><path d="M12 2.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5Z"/></symbol>
+    <symbol id="g-croix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="g-plein" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="g-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></symbol>
+    <symbol id="g-carte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="g-flamme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2.5 1.5-3.5 4-3.5 6C10 10 9 9 8.5 7.5 6.5 9.5 5 12 5 15a7 7 0 0 0 7 7Z"/></symbol>
+    <symbol id="g-oeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="g-sortie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="g-cle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></symbol>
+    <symbol id="g-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="g-imprimer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="g-cible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="g-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M2 9.5a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="barre">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#163222" stroke="#2f6b45"/>
+        <path d="M10 33h28M13 33V19h22v14M17 19v-4h14v4" fill="none" stroke="#7fd49a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="15" cy="35" r="3.6" fill="#0b0f0d" stroke="#7fd49a" stroke-width="2"/><circle cx="33" cy="35" r="3.6" fill="#0b0f0d" stroke="#7fd49a" stroke-width="2"/>
+        <path d="M24 19v6" stroke="#338ced" stroke-width="2.2" stroke-linecap="round"/><path d="M21.5 28.5 24 25l2.5 3.5" fill="none" stroke="#338ced" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div><div class="t1"><b>PR0</b> · Centre de commande</div><div class="t2">Rév. C · cran <span id="b-cran">—</span> · échelle 1:3</div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="phase repos" id="phase"><span class="pt"></span><span id="phase-txt">Connexion…</span></div>
+    <div class="mesures">
+      <div><span class="lbl">Mission</span><b id="m-temps">—</b></div>
+      <div><span class="lbl">Temps simulé</span><b id="m-sim">—</b></div>
+      <div><span class="lbl">Facteur temps réel</span><b id="m-rtf">—</b></div>
+      <div><span class="lbl">Pose RTK</span><b id="m-pose">—</b></div>
+    </div>
+    <div class="esp"></div>
+    <span class="puce" id="p-rtk" title="Qualité de la position GNSS"><i></i><span>RTK —</span></span>
+    <span class="puce" id="p-lien" title="Liaison avec le rover"><i></i><span>Liaison —</span></span>
+    <span class="puce" id="p-lidar" title="LiDAR RPLIDAR A1 : zones de sécurité avant, arrière et pivot"><i></i><span>LiDAR —</span></span>
+    <span class="puce" id="p-climat" title="Air mesuré par le rover · point coloré = risque de cercosporiose (vert faible, orange modéré, rouge élevé). Clic : onglet Milieu."><i></i><span>—</span></span>
+    <div class="utilisateur" id="u-chip" tabindex="0">
+      <span class="av" id="u-av">?</span><div><div class="nm" id="u-nom">—</div><div class="rl" id="u-role">—</div></div>
+      <div class="menu cache" id="u-menu">
+        <button id="u-mdp"><svg class="ico"><use href="#g-cle"/></svg>Changer mon mot de passe</button>
+        <button id="u-qualite"><svg class="ico"><use href="#g-cube"/></svg><span>Rendu 3D : haute qualité</span></button>
+        <button id="u-sortie"><svg class="ico"><use href="#g-sortie"/></svg>Se déconnecter</button>
+      </div>
+    </div>
+    <button class="au" id="au" title="Arrêt d'urgence (touche Espace)"><span class="bouton-rond"></span><span>ARRÊT D'URGENCE<small>moteurs + pompe · Espace</small></span></button>
+  </header>
+
+  <nav class="rail" aria-label="Navigation">
+    <button class="actif" data-vue="mission"><svg><use href="#g-mission"/></svg><span class="bulle-rail">Mission en direct</span></button>
+    <button data-vue="rapports"><svg><use href="#g-rapports"/></svg><span class="bulle-rail">Rapports de mission</span></button>
+    <button data-vue="admin" id="rail-admin" class="cache"><svg><use href="#g-admin"/></svg><span class="bulle-rail">Administration</span></button>
+    <div class="esp"></div>
+  </nav>
+
+  <main class="vue" id="vue-mission">
+    <div class="bandeau-au cache" id="bandeau-au">
+      <span>⚠ ARRÊT D'URGENCE ACTIF — moteurs et pompe coupés</span>
+      <button id="rearmer">Réarmer</button>
+    </div>
+    <div class="mission">
+      <section class="kpis">
+        <div class="kpi"><div class="l">Plants analysés</div><div class="v" id="k-vus">0 <small>/ 333</small></div><div class="jauge"><i id="j-vus"></i></div></div>
+        <div class="kpi"><div class="l">Foyers détectés</div><div class="v" id="k-foyers">0</div>
+          <div class="s"><span class="sym"><svg><use href="#i-malade"/></svg><span id="k-malades">0</span> malades</span><span class="sym"><svg><use href="#i-debut"/></svg><span id="k-debuts">0</span> début</span></div></div>
+        <div class="kpi"><div class="l">Plants traités</div><div class="v" id="k-traites">0 <small>/ 0</small></div><div class="jauge eau"><i id="j-traites"></i></div></div>
+        <div class="kpi"><div class="l">Cuve 0,55 L</div><div class="v" id="k-cuve">— <small>mL</small></div><div class="jauge eau"><i id="j-cuve"></i></div></div>
+        <div class="kpi"><div class="l">Progression</div><div class="v" id="k-passe">— <small>/ 3 passes</small></div><div class="s" id="k-arret">—</div></div>
+        <div class="kpi" title="Plants analysés sains dont un voisin direct (même rang ou rang adjacent, ≤ 17 cm) est un foyer : premiers candidats à la contamination, à surveiller au prochain passage."><div class="l">Pression de maladie</div><div class="v" id="k-pression">—</div><div class="s" id="k-pression-s">voisins sains d'un foyer</div></div>
+      </section>
+
+      <section class="carte scene" id="scene">
+        <header>
+          <div class="onglets" id="o-vue">
+            <button class="actif" data-v="3d"><svg class="ico"><use href="#g-cube"/></svg>Jumeau 3D</button>
+            <button data-v="2d"><svg class="ico"><use href="#g-carte"/></svg>Carte sanitaire</button>
+            <button data-v="pression"><svg class="ico"><use href="#g-flamme"/></svg>Pression</button>
+          </div>
+          <span class="esp"></span>
+          <div class="onglets petit" id="o-cam">
+            <button class="actif" data-m="orbite">Orbite</button><button data-m="suivre">Suivre</button><button data-m="embarquee">Caméra SC0874</button>
+            <button data-m="dessus">Dessus</button><button data-m="cinema">Cinéma</button>
+          </div>
+        </header>
+        <div class="zone" id="zone3d"><div class="chargement" id="chargement"><div><div class="spin"></div><div id="chargement-txt">Chargement du jumeau numérique…</div></div></div></div>
+        <div class="zone cache" id="zone2d"><svg id="plan2d" role="img" aria-label="Carte sanitaire de la parcelle"></svg></div>
+        <div class="calques" id="calques">
+          <span class="interrupteur on" data-c="trajectoire"><i></i>Trajectoire</span>
+          <span class="interrupteur on" data-c="route"><i></i>Route prévue</span>
+          <span class="interrupteur on" data-c="champCamera"><i></i>Champ caméra</span>
+          <span class="interrupteur on" data-c="portee"><i></i>Portée du portique</span>
+        </div>
+        <div class="legende-scene" id="legende">
+          <span class="sym"><svg><use href="#i-malade"/></svg>Malade</span><span class="sym"><svg><use href="#i-debut"/></svg>Début d'infection</span>
+          <span class="sym"><svg><use href="#i-saine"/></svg>Sain</span><span class="sym"><svg><use href="#i-nonvu"/></svg>Non analysé</span>
+          <span class="sym"><svg><use href="#i-traite"/></svg>Traité (3 mL)</span>
+        </div>
+        <div class="frise" id="frise"><div class="lignes" id="frise-passes"></div></div>
+      </section>
+
+      <div class="droite">
+        <section class="carte commande">
+          <header><h2>Commande de mission</h2><span class="esp"></span><span class="etiquette" id="c-mode">—</span></header>
+          <div class="corps">
+            <div class="etat-gros" id="c-etat">—</div>
+            <div class="etat-detail" id="c-detail">—</div>
+            <div class="boutons">
+              <button class="btn primaire" id="b-lancer"><svg><use href="#g-play"/></svg>Lancer</button>
+              <button class="btn" id="b-pause"><svg><use href="#g-pause"/></svg>Pause</button>
+              <button class="btn" id="b-retour"><svg><use href="#g-maison"/></svg>Station</button>
+              <button class="btn" id="b-teleop"><svg><use href="#g-manette"/></svg>Manuel</button>
+            </div>
+            <div class="ligne-scenario">
+              <span class="lbl" title="Dégrader la position pour éprouver les sécurités de la mission">Scénario GNSS</span>
+              <div class="onglets petit" id="o-rtk"><button class="actif" data-r="fixe">RTK fixe</button><button data-r="flottant">Flottant</button><button data-r="perte">Perte</button></div>
+            </div>
+            <div class="ligne-scenario">
+              <span class="lbl" title="Place un obstacle de test dans Gazebo, 1 m devant le rover, pour éprouver l'arrêt LiDAR">Obstacle de test</span>
+              <div class="onglets petit" id="o-obst"><button data-o="personne">Personne</button><button data-o="caisse">Caisse</button><button data-o="retirer">Retirer</button></div>
+            </div>
+            <div class="ligne-scenario">
+              <span class="lbl" title="Remplissage possible uniquement à la station">Cuve 550 mL · à la station</span>
+              <button class="btn petit" id="b-remplir"><svg><use href="#g-goutte"/></svg>Remplir la cuve</button>
+            </div>
+            <div class="lecture-seule cache" id="lecture-seule"><svg class="ico"><use href="#g-oeil"/></svg>Compte observateur : lecture seule (l'arrêt d'urgence reste disponible)</div>
+          </div>
+        </section>
+        <section class="carte">
+          <header><h2>Caméra SC0874 · vision</h2><span class="esp"></span><span class="etiquette" id="cam-ips">—</span></header>
+          <div class="corps">
+            <div class="camera"><img id="cam" alt="Flux caméra annoté par la vision"><div class="vide" id="cam-vide">En attente du flux caméra…</div><span class="direct">● DIRECT</span>
+              <button class="plein" id="cam-plein" title="Plein écran"><svg class="ico"><use href="#g-plein"/></svg></button></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="bas">
+        <section class="carte">
+          <header><h2>Télémétrie</h2><span class="esp"></span><span class="etiquette" id="t-fenetre">2 dernières minutes</span></header>
+          <div class="corps"><div class="graphes">
+            <div class="graphe"><div class="tt"><span title="Courbe : moyenne glissante sur 2 s. Valeur : vitesse instantanée.">Vitesse (moy. 2 s)</span><b id="g1-v">— mm/s</b></div><canvas id="g1"></canvas></div>
+            <div class="graphe"><div class="tt"><span>Écart au rang</span><b id="g2-v">— mm</b></div><canvas id="g2"></canvas></div>
+            <div class="graphe"><div class="tt"><span>Cuve</span><b id="g3-v">— mL</b></div><canvas id="g3"></canvas></div>
+          </div></div>
+        </section>
+        <section class="carte">
+          <header><h2 id="titre-bas">Journal</h2><span class="esp"></span>
+            <div class="onglets petit" id="o-bas"><button class="actif" data-b="journal">Journal</button><button data-b="foyers">Foyers <span id="n-foyers"></span></button><button data-b="milieu">Milieu</button></div>
+          </header>
+          <div class="corps" style="padding-bottom:10px">
+            <div id="p-journal" style="height:100%;display:flex;flex-direction:column;gap:6px">
+              <div class="filtres" id="f-journal"><button class="puce-filtre actif" data-f="tout">Tout</button><button class="puce-filtre" data-f="traitement">Traitements</button>
+                <button class="puce-filtre" data-f="alerte">Alertes</button></div>
+              <ul class="journal" id="journal" style="flex:1"></ul>
+            </div>
+            <div id="p-foyers" class="cache defile" style="height:100%">
+              <table><thead><tr><th>Plant</th><th>Diagnostic</th><th class="num">Score</th><th class="num">Vues</th><th>Traitement</th></tr></thead><tbody id="t-foyers"></tbody></table>
+              <div class="vide-msg" id="foyers-vide">Aucun foyer détecté pour l'instant.</div>
+            </div>
+            <div id="p-milieu" class="cache milieu">
+              <div class="milieu-haut">
+                <div class="risque" id="mi-risque" title="Règle du cahier des charges (EF-09), sur les 24 dernières heures : élevé si humidité ≥ 90 % pendant au moins 5 h consécutives avec 27 à 32 °C ; modéré si une seule des deux conditions ; faible sinon.">
+                  <svg class="ico"><use href="#g-info"/></svg><b id="mi-niveau">Risque —</b><span id="mi-detail">—</span></div>
+                <div class="onglets petit" id="o-meteo" title="Scénario climatique simulé"><button data-s="sec">Sec</button><button class="actif" data-s="chaud">Chaud</button><button data-s="humide">Humide</button></div>
+                <a class="btn petit" id="mi-csv" href="/api/milieu.csv" title="Exporter toutes les mesures reçues (CSV)"><svg><use href="#g-dl"/></svg>CSV</a>
+              </div>
+              <div class="milieu-valeurs">
+                <div><span>Air · température</span><b id="mi-at">—</b></div>
+                <div><span>Air · humidité</span><b id="mi-ah">—</b></div>
+                <div><span>Sol · humidité</span><b id="mi-sh">—</b></div>
+                <div><span>Sol · température</span><b id="mi-st">—</b></div>
+              </div>
+              <div class="graphes deux-g">
+                <div class="graphe"><div class="tt"><span>Température de l'air · 24 h</span><b id="mi-g1v">—</b></div><canvas id="mi-g1"></canvas></div>
+                <div class="graphe"><div class="tt"><span>Humidité de l'air · 24 h</span><b id="mi-g2v">—</b></div><canvas id="mi-g2"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="carte robot">
+        <header><h2>Rover</h2><span class="esp"></span><span class="etiquette" id="pompe">Pompe</span><span class="etiquette" id="mode-dir">—</span></header>
+        <div class="corps"><div class="duo">
+          <div><div class="soustitre">Portique CoreXY</div><svg id="portique" viewBox="0 0 200 118"></svg>
+            <div class="lect"><span>Buse X / Y</span><span id="o-xy">—</span><span>NEMA A / B</span><span id="o-nema">—</span></div></div>
+          <div><div class="soustitre">Train roulant</div><svg id="direction" viewBox="0 0 200 118"></svg>
+            <div class="lect"><span>Braquage G / D</span><span id="p-braq">—</span><span>Roues AR</span><span id="p-roues">—</span></div></div>
+        </div></div>
+      </section>
+    </div>
+
+    <aside class="inspecteur" id="inspecteur" aria-label="Inspecteur de plant">
+      <header><div><h3 id="i-titre">—</h3><div class="sous" id="i-sous">—</div></div>
+        <button class="fermer" id="i-fermer" title="Fermer"><svg class="ico"><use href="#g-croix"/></svg></button></header>
+      <div class="contenu" id="i-contenu"></div>
+    </aside>
+
+    <div class="teleop cache" id="teleop">
+      <header id="teleop-tete"><svg class="ico"><use href="#g-manette"/></svg><b>Pilotage manuel</b><span class="esp" style="flex:1"></span>
+        <button class="fermer btn petit fantome" id="teleop-fermer"><svg class="ico"><use href="#g-croix"/></svg></button></header>
+      <div class="manette" id="manette"><div class="poignee" id="poignee"></div></div>
+      <div class="aide">Glisser la manette, ou Z Q S D / flèches maintenues.<br>Rotation seule = mode pivot sur l'essieu arrière.</div>
+      <div class="lect"><span>Consigne</span><span id="teleop-val">0 mm/s · 0,00 rad/s</span></div>
+    </div>
+  </main>
+
+  <main class="vue cache" id="vue-rapports"><div class="page">
+    <h1>Rapports de mission</h1><p class="intro">Chaque mission terminée est comparée à la vérité terrain du monde Gazebo par le nœud bilan.</p>
+    <div class="grille2"><div class="liste-rapports" id="l-rapports"></div><div id="d-rapport"></div></div>
+  </div></main>
+
+  <main class="vue cache" id="vue-admin"><div class="page">
+    <h1>Administration</h1><p class="intro">Comptes du centre de commande et journal d'audit (qui a commandé quoi, quand).</p>
+    <div class="grille2">
+      <section class="carte"><header><h2>Nouveau compte</h2></header><div class="corps">
+        <form id="f-compte">
+          <div class="champ"><label>Identifiant</label><input id="n-nom" required autocomplete="off"></div>
+          <div class="champ"><label>Rôle</label><select id="n-role"><option value="operateur">Opérateur (commande le robot)</option><option value="observateur">Observateur (lecture seule)</option><option value="admin">Administrateur</option></select></div>
+          <div class="champ"><label>Mot de passe initial</label><input id="n-mdp" type="password" autocomplete="new-password" required></div>
+          <div class="erreur" id="n-err"></div>
+          <button class="btn primaire" type="submit" style="width:100%">Créer le compte</button>
+        </form></div></section>
+      <div style="display:grid;gap:14px">
+        <section class="carte"><header><h2>Comptes</h2></header><div class="corps"><table><thead><tr><th>Identifiant</th><th>Rôle</th><th>Créé</th><th>Dernière connexion</th><th></th></tr></thead><tbody id="t-comptes"></tbody></table></div></section>
+        <section class="carte"><header><h2>Journal d'audit</h2><span class="esp"></span><button class="btn petit" id="b-audit">Actualiser</button></header>
+          <div class="corps defile" style="max-height:420px"><table><thead><tr><th>Date</th><th>Compte</th><th>Action</th><th>Détail</th></tr></thead><tbody id="t-audit"></tbody></table></div></section>
+      </div>
+    </div>
+  </div></main>
+</div>
+<div class="infobulle" id="bulle"></div>
+<div id="fenetres"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

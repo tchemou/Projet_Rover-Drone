@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!-- PR0 Rév. C cran T1 : généré par outils/generer.py -->
+<robot name="pr0">
+<link name="base_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_0.obj" /></geometry><material name="c_0.090_0.090_0.100"><color rgba="0.090 0.090 0.100 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_1.obj" /></geometry><material name="c_0.122_0.416_0.306"><color rgba="0.122 0.416 0.306 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_2.obj" /></geometry><material name="c_0.137_0.431_0.235"><color rgba="0.137 0.431 0.235 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_3.obj" /></geometry><material name="c_0.149_0.502_0.369"><color rgba="0.149 0.502 0.369 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_4.obj" /></geometry><material name="c_0.165_0.180_0.204"><color rgba="0.165 0.180 0.204 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_5.obj" /></geometry><material name="c_0.176_0.204_0.235"><color rgba="0.176 0.204 0.235 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_6.obj" /></geometry><material name="c_0.204_0.220_0.243"><color rgba="0.204 0.220 0.243 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_7.obj" /></geometry><material name="c_0.216_0.255_0.314"><color rgba="0.216 0.255 0.314 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_8.obj" /></geometry><material name="c_0.220_0.235_0.255"><color rgba="0.220 0.235 0.255 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_9.obj" /></geometry><material name="c_0.282_0.298_0.322"><color rgba="0.282 0.298 0.322 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_10.obj" /></geometry><material name="c_0.463_0.525_0.361"><color rgba="0.463 0.525 0.361 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_11.obj" /></geometry><material name="c_0.569_0.765_0.882"><color rgba="0.569 0.765 0.882 0.75"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_12.obj" /></geometry><material name="c_0.740_0.760_0.790"><color rgba="0.740 0.760 0.790 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_13.obj" /></geometry><material name="c_0.765_0.784_0.804"><color rgba="0.765 0.784 0.804 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_14.obj" /></geometry><material name="c_0.804_0.176_0.176"><color rgba="0.804 0.176 0.176 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_15.obj" /></geometry><material name="c_0.860_0.870_0.900"><color rgba="0.860 0.870 0.900 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_16.obj" /></geometry><material name="c_0.894_0.902_0.886"><color rgba="0.894 0.902 0.886 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/base_link_17.obj" /></geometry><material name="c_0.933_0.941_0.949"><color rgba="0.933 0.941 0.949 0.35"/></material></visual>
+</link>
+<link name="gantry_bridge_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/gantry_bridge_link_0.obj" /></geometry><material name="c_0.122_0.416_0.306"><color rgba="0.122 0.416 0.306 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/gantry_bridge_link_1.obj" /></geometry><material name="c_0.740_0.760_0.790"><color rgba="0.740 0.760 0.790 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/gantry_bridge_link_2.obj" /></geometry><material name="c_0.860_0.870_0.900"><color rgba="0.860 0.870 0.900 1.0"/></material></visual>
+</link>
+<link name="nozzle_carriage_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/nozzle_carriage_link_0.obj" /></geometry><material name="c_0.122_0.416_0.306"><color rgba="0.122 0.416 0.306 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/nozzle_carriage_link_1.obj" /></geometry><material name="c_0.740_0.760_0.790"><color rgba="0.740 0.760 0.790 1.0"/></material></visual>
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/nozzle_carriage_link_2.obj" /></geometry><material name="c_0.850_0.660_0.330"><color rgba="0.850 0.660 0.330 1.0"/></material></visual>
+</link>
+<link name="steer_fork_left_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/steer_fork_left_link_0.obj" /></geometry><material name="c_0.463_0.525_0.361"><color rgba="0.463 0.525 0.361 1.0"/></material></visual>
+</link>
+<link name="steer_fork_right_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/steer_fork_right_link_0.obj" /></geometry><material name="c_0.463_0.525_0.361"><color rgba="0.463 0.525 0.361 1.0"/></material></visual>
+</link>
+<link name="wheel_front_left_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/wheel_front_left_link_0.obj" /></geometry><material name="c_0.176_0.176_0.188"><color rgba="0.176 0.176 0.188 1.0"/></material></visual>
+</link>
+<link name="wheel_front_right_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/wheel_front_right_link_0.obj" /></geometry><material name="c_0.176_0.176_0.188"><color rgba="0.176 0.176 0.188 1.0"/></material></visual>
+</link>
+<link name="wheel_left_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/wheel_left_link_0.obj" /></geometry><material name="c_0.176_0.176_0.188"><color rgba="0.176 0.176 0.188 1.0"/></material></visual>
+</link>
+<link name="wheel_right_link">
+  <visual><geometry><mesh filename="package://pr0_sim/models/pr0_T1/meshes/wheel_right_link_0.obj" /></geometry><material name="c_0.176_0.176_0.188"><color rgba="0.176 0.176 0.188 1.0"/></material></visual>
+</link>
+<link name="camera_link"/>
+<link name="nozzle_tip_link"/>
+<link name="imu_link"/>
+<link name="lidar_link"/>
+<joint name="joint_wheel_left" type="continuous"><parent link="base_link"/><child link="wheel_left_link"/><origin xyz="-0.175 0.225 0.060" rpy="0 0 0"/><axis xyz="0 1 0"/></joint>
+<joint name="joint_wheel_right" type="continuous"><parent link="base_link"/><child link="wheel_right_link"/><origin xyz="-0.175 -0.225 0.060" rpy="0 0 0"/><axis xyz="0 1 0"/></joint>
+<joint name="joint_steer_left" type="revolute"><parent link="base_link"/><child link="steer_fork_left_link"/><origin xyz="0.175 0.225 0.136" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.0472" upper="1.0472" effort="2.0" velocity="6.0"/></joint>
+<joint name="joint_steer_right" type="revolute"><parent link="base_link"/><child link="steer_fork_right_link"/><origin xyz="0.175 -0.225 0.136" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.0472" upper="1.0472" effort="2.0" velocity="6.0"/></joint>
+<joint name="joint_wheel_front_left" type="continuous"><parent link="steer_fork_left_link"/><child link="wheel_front_left_link"/><origin xyz="0 0 -0.076" rpy="0 0 0"/><axis xyz="0 1 0"/></joint>
+<joint name="joint_wheel_front_right" type="continuous"><parent link="steer_fork_right_link"/><child link="wheel_front_right_link"/><origin xyz="0 0 -0.076" rpy="0 0 0"/><axis xyz="0 1 0"/></joint>
+<joint name="joint_gantry_x" type="prismatic"><parent link="base_link"/><child link="gantry_bridge_link"/><origin xyz="0 0 0.29" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.090" upper="0.090" effort="20" velocity="0.25"/></joint>
+<joint name="joint_carriage_y" type="prismatic"><parent link="gantry_bridge_link"/><child link="nozzle_carriage_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.170" upper="0.170" effort="15" velocity="0.25"/></joint>
+<joint name="joint_nozzle_tip" type="fixed"><parent link="nozzle_carriage_link"/><child link="nozzle_tip_link"/><origin xyz="0 0 -0.050" rpy="0 0 0"/></joint>
+<joint name="joint_camera_optical" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="0.201 0 0.286" rpy="2.705260 0.0 -1.570796"/></joint>
+<joint name="joint_imu" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="-0.22 0 0.32" rpy="0 0 0"/></joint>
+<joint name="joint_lidar" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0.17 0 0.370" rpy="0 0 0"/></joint>
+</robot>

@@ -1,0 +1,11 @@
+# Plan de semis de la piste de démonstration PR0 (échelle 1:3) : positions théoriques des rosettes,
+# connues du robot (semis guidé GNSS RTK). Aucune information sur l'état sanitaire des plants.
+/**:
+  ros__parameters:
+    semis:
+      nb_rangs: 9               # 3 passes de 3 rangs
+      nb_plants_rang: 37
+      inter_rang: 0.15          # 450 mm / 3
+      pas: 0.0666667            # 200 mm / 3
+      y_premier_rang: -0.15
+      x_premier_plant: 0.0

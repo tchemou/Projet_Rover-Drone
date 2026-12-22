@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from pr0_sim.pilote import main
+
+main()
