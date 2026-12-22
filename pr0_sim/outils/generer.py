@@ -28,7 +28,7 @@ import decor_pr0  # noqa: E402
 ICI = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(ICI)
 MAILLAGES = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.pr0_outils/travail')
-AGRI = os.path.expanduser('~/turtlebot3_ws/src/agri_sim/models')   # textures de plants et de sol réutilisées
+AGRI = os.path.join(ICI, 'sources')   # maillages et textures d'origine : plants, sol, décor
 
 # ------------------------------------------------------------------------------------------------
 # Cotes gelées du PR0 (Étape 0 / Étape 1, Rév. C)

@@ -2,11 +2,11 @@
 /*
 !/.gitignore
 !/README.md
-!/agri_sim/
-!/vigie_detection/
 !/pr0_sim/
-!/outils/
 !/docs/
 __pycache__/
 *.pyc
 *.egg-info/
+# Fichiers de la version précédente, gardés en local seulement
+docs/Capture_Gazebo_detection.png
+docs/Lancer_Simulation.bat
