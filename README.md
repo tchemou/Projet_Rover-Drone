@@ -4,7 +4,7 @@ Projet technique  Robotique 2026-2027 : détection et traitement localisé de la
 cercosporiose de la betterave sucrière par un drone (repérage) et un rover (confirmation, mesure, pulvérisation).
 Ce dépôt contient la **simulation complète** (ROS 2 Jazzy, Gazebo Harmonic).
 
-![Détection dans Gazebo](docs/Capture_Gazebo_detection.png)
+![Rover PR0 à la station, dans Gazebo](docs/images_pr0/01_Gazebo_rendu.png)
 
 > **Version actuelle : PR0 (Prototype 0, Rév. C), rover seul.** Le drone est abandonné : le rover repère, confirme et
 > traite. La simulation à jour est dans [`pr0_sim/`](pr0_sim/README.md) ; `agri_sim` et `vigie_detection` (décrits
@@ -15,6 +15,10 @@ Ce dépôt contient la **simulation complète** (ROS 2 Jazzy, Gazebo Harmonic).
 > bash src/pr0_sim/outils/lancer_pr0.sh T3    # T1 = cran bas ; console : http://127.0.0.1:8765
 > ```
 > Depuis Windows : `docs/Lancer_Simulation_PR0.bat`.
+
+| Mission en cours, vue caméra | Arrêt LiDAR devant un obstacle | Bilan de fin de mission |
+|---|---|---|
+| ![Centre de commande en suivi de rang](docs/images_pr0/04_Console_camera_SC0874.png) | ![Arrêt devant un obstacle](docs/images_pr0/13_Arret_LiDAR_obstacle.png) | ![Bilan de fin de mission](docs/images_pr0/07_Bilan_fin_de_mission.png) |
 
 ## Contenu
 
@@ -65,7 +69,9 @@ de passe aléatoire écrit dans `~/.vigie/identifiants_initiaux.txt` ; le change
 connexion. Rôles : `admin`, `operateur`, `observateur` (lecture seule, mais l'arrêt d'urgence reste disponible).
 Mot de passe perdu : `ros2 run vigie_detection passerelle --reset-admin`.
 
-## Principe de la mission
+## Principe de la mission (version précédente, rover + drone)
+
+![Ancienne version : détection dans Gazebo](docs/Capture_Gazebo_detection.png)
 
 1. Le drone décolle, survole la parcelle en deux passes, détecte les plants jaunis (couleur) et les géolocalise.
 2. Le rover va sur chaque plant, le confirme avec sa caméra (azimut) et son LiDAR, puis pulvérise de l'eau (6 mL).
